@@ -6,7 +6,7 @@
 const int SCREEN_WIDTH = 640;
 const int SCREEN_HEIGHT = 480;
 
-bool init(SDL_Window* window, SDL_Surface* screenSurface, SDL_Renderer* renderer)
+bool init(SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer)
 {
     bool success = true;
 
@@ -22,23 +22,23 @@ bool init(SDL_Window* window, SDL_Surface* screenSurface, SDL_Renderer* renderer
             printf("Warning: Linear texture filtering not enabled!");
         }
 
-        window = SDL_CreateWindow("SDL Tutorial", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN);
-        if (window == NULL)
+        *window = SDL_CreateWindow("SDL Tutorial", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN);
+        if (*window == NULL)
         {
             printf("Window could not be created! SDL_Error: %s\n", SDL_GetError());
             success = false;
         }
         else
         {
-            renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-            if(renderer == NULL)
+            *renderer = SDL_CreateRenderer(*window, -1, SDL_RENDERER_ACCELERATED);
+            if(*renderer == NULL)
             {
                 printf("Renderer could not be created! SDL Error: %s\n", SDL_GetError());
                 success = false;
             }
             else
             {
-                SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
+                SDL_SetRenderDrawColor(*renderer, 0xFF, 0xFF, 0xFF, 0xFF);
             }
         }        
     }
@@ -51,7 +51,7 @@ void create_window()
     SDL_Surface* screenSurface = NULL;
     SDL_Renderer* renderer = NULL;
 
-    if (!init(window, screenSurface, renderer))
+    if (!init(&window, &screenSurface, &renderer))
     {
         printf("Failed to initialize!\n");
     }
